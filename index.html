@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erick Aete — GIS Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep: #085041;
+    --green-mid: #0F6E56;
+    --green-bright: #1D9E75;
+    --green-light: #9FE1CB;
+    --green-pale: #E1F5EE;
+    --teal-accent: #5DCAA5;
+    --ink: #1a1a1a;
+    --ink-mid: #444;
+    --ink-muted: #888;
+    --border: #e2e2e2;
+    --surface: #f8f8f6;
+    --white: #ffffff;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: var(--mono); font-size: 13px; font-weight: 500;
+    color: var(--green-mid); letter-spacing: .02em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; color: var(--ink-muted); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 88vh; align-items: center;
+    padding: 5rem 2rem 4rem;
+    max-width: 1100px; margin: 0 auto;
+    gap: 4rem;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    color: var(--green-bright); letter-spacing: .08em;
+    text-transform: uppercase; margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--green-bright);
+  }
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 300; line-height: 1.12;
+    letter-spacing: -.02em;
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+  }
+  h1 strong { font-weight: 500; color: var(--green-deep); }
+  .hero-desc {
+    font-size: 16px; color: var(--ink-mid);
+    line-height: 1.75; margin-bottom: 2rem; max-width: 440px;
+  }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 22px; border-radius: 6px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: all .2s; cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--green-deep); color: #fff;
+    border: 1.5px solid var(--green-deep);
+  }
+  .btn-primary:hover { background: var(--green-mid); border-color: var(--green-mid); }
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--ink-muted); }
+
+  /* MAP VISUAL */
+  .hero-visual {
+    position: relative; border-radius: 16px; overflow: hidden;
+    background: var(--green-deep);
+    aspect-ratio: 4/3;
+    display: flex; align-items: flex-end;
+  }
+  .hero-visual svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  .hero-visual-label {
+    position: relative; z-index: 2;
+    padding: 1.5rem; color: rgba(255,255,255,0.85); font-size: 13px;
+    line-height: 1.5;
+  }
+  .hero-visual-label strong { color: #fff; font-weight: 500; display: block; }
+
+  /* STATS BAR */
+  .stats-bar {
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .stats-inner {
+    max-width: 1100px; margin: 0 auto; padding: 2rem;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .stat { padding: 1rem; }
+  .stat-num {
+    font-family: var(--mono); font-size: 28px; font-weight: 500;
+    color: var(--green-mid); display: block; margin-bottom: 4px;
+  }
+  .stat-label { font-size: 13px; color: var(--ink-muted); }
+
+  /* SECTIONS */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 5rem 0; }
+  .section-label {
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--green-bright); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  h2 { font-size: 2rem; font-weight: 300; letter-spacing: -.02em; margin-bottom: .5rem; }
+  h2 strong { font-weight: 500; }
+
+  /* PROJECT CARD */
+  .project-card {
+    border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; margin-top: 3rem;
+  }
+  .project-map {
+    width: 100%; background: var(--green-deep);
+    position: relative; height: 240px;
+    display: flex; align-items: flex-end;
+  }
+  .project-map svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  .project-map-caption {
+    position: relative; z-index: 2; padding: 1.5rem 2rem;
+  }
+  .project-map-caption h3 { color: #fff; font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+  .project-map-caption p { color: rgba(255,255,255,0.7); font-size: 13px; }
+
+  .project-body { padding: 2rem; }
+  .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+  .project-desc { font-size: 15px; color: var(--ink-mid); line-height: 1.75; margin-bottom: 1.5rem; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.5rem; }
+  .tag {
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    padding: 4px 10px; border-radius: 4px;
+    background: var(--green-pale); color: var(--green-deep);
+  }
+
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .meta-item {
+    background: var(--surface); border-radius: 8px; padding: 14px 16px;
+  }
+  .meta-key { font-size: 11px; color: var(--ink-muted); margin-bottom: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; }
+  .meta-val { font-size: 14px; font-weight: 500; color: var(--ink); }
+
+  /* WORKFLOW */
+  h4 { font-size: 15px; font-weight: 500; margin-bottom: 1.25rem; color: var(--ink); }
+  .workflow { display: flex; flex-direction: column; gap: 0; }
+  .wf-step {
+    display: flex; gap: 14px; padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .wf-step:last-child { border-bottom: none; }
+  .wf-num {
+    width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+    background: var(--green-pale); color: var(--green-mid);
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .wf-name { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+  .wf-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.55; }
+
+  /* SKILLS */
+  .skills-section { background: var(--surface); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 2.5rem; }
+  .skill-item {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.2rem 1.25rem;
+  }
+  .skill-name { font-size: 14px; font-weight: 500; margin-bottom: 10px; }
+  .skill-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; background: var(--green-bright); border-radius: 2px; }
+  .skill-cat {
+    font-family: var(--mono); font-size: 10px; color: var(--green-bright);
+    text-transform: uppercase; letter-spacing: .06em; margin-bottom: 5px;
+  }
+
+  /* PUBLICATIONS */
+  .pub-card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem;
+    display: flex; gap: 1.25rem; align-items: flex-start;
+  }
+  .pub-icon {
+    width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
+    background: var(--green-pale); display: flex; align-items: center;
+    justify-content: center; color: var(--green-mid); font-size: 20px;
+  }
+  .pub-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .pub-journal { font-size: 13px; color: var(--ink-muted); margin-bottom: 8px; }
+  .pub-tag {
+    display: inline-block; font-family: var(--mono); font-size: 10px;
+    padding: 3px 8px; border-radius: 4px;
+    background: var(--green-pale); color: var(--green-deep);
+    text-transform: uppercase; letter-spacing: .05em;
+  }
+
+  /* CONTACT */
+  .contact-section { background: var(--green-deep); color: #fff; }
+  .contact-section .section-label { color: var(--teal-accent); }
+  .contact-section .section-label::after { background: rgba(255,255,255,0.15); }
+  .contact-section h2 { color: #fff; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; align-items: start; }
+  .contact-desc { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.75; }
+  .contact-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .contact-list li { display: flex; align-items: center; gap: 12px; }
+  .contact-list a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 14px; }
+  .contact-list a:hover { color: #fff; }
+  .contact-icon {
+    width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+    background: rgba(255,255,255,0.1); display: flex;
+    align-items: center; justify-content: center; font-size: 16px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem; text-align: center;
+    font-family: var(--mono); font-size: 12px; color: var(--ink-muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 3rem 1.5rem; gap: 2rem; }
+    .hero-visual { display: none; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .project-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .meta-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { gap: 1.25rem; }
+    .container { padding: 0 1.5rem; }
+    section { padding: 3.5rem 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">erick.aete</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1100px;margin:0 auto;padding:0 2rem;">
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">GIS Specialist · Nairobi, Kenya</div>
+      <h1>Mapping the world<br>with <strong>precision</strong><br>and purpose</h1>
+      <p class="hero-desc">
+        5+ years delivering end-to-end geospatial projects using QGIS and ArcGIS — from raw satellite imagery to published cartographic outputs. Specialist in spatial analysis, network modelling, and remote sensing across East Africa.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Grid lines -->
+        <line x1="0" y1="60" x2="480" y2="60" stroke="#fff" stroke-width="0.4" opacity="0.2"/>
+        <line x1="0" y1="120" x2="480" y2="120" stroke="#fff" stroke-width="0.4" opacity="0.2"/>
+        <line x1="0" y1="180" x2="480" y2="180" stroke="#fff" stroke-width="0.4" opacity="0.2"/>
+        <line x1="0" y1="240" x2="480" y2="240" stroke="#fff" stroke-width="0.4" opacity="0.2"/>
+        <line x1="0" y1="300" x2="480" y2="300" stroke="#fff" stroke-width="0.4" opacity="0.2"/>
+        <line x1="80" y1="0" x2="80" y2="360" stroke="#fff" stroke-width="0.4" opacity="0.2"/>
+        <line x1="160" y1="0" x2="160" y2="360" stroke="#fff" stroke-width="0.4" opacity="0.2"/>
+        <line x1="240" y1="0" x2="240" y2="360" stroke="#fff" stroke-width="0.4" opacity="0.2"/>
+        <line x1="320" y1="0" x2="320" y2="360" stroke="#fff" stroke-width="0.4" opacity="0.2"/>
+        <line x1="400" y1="0" x2="400" y2="360" stroke="#fff" stroke-width="0.4" opacity="0.2"/>
+        <!-- Polygon shapes (stylised county boundary) -->
+        <polygon points="80,80 200,50 340,90 380,180 300,280 180,300 80,240 60,150" fill="none" stroke="#9FE1CB" stroke-width="1.5" opacity="0.6"/>
+        <polygon points="120,110 220,90 310,120 340,190 270,260 170,270 110,210 100,150" fill="#1D9E75" opacity="0.25"/>
+        <!-- Roads / network -->
+        <line x1="180" y1="50" x2="240" y2="180" stroke="#9FE1CB" stroke-width="1.5" opacity="0.7"/>
+        <line x1="240" y1="180" x2="340" y2="190" stroke="#9FE1CB" stroke-width="1.5" opacity="0.7"/>
+        <line x1="240" y1="180" x2="200" y2="270" stroke="#9FE1CB" stroke-width="1.5" opacity="0.7"/>
+        <line x1="100" y1="180" x2="240" y2="180" stroke="#9FE1CB" stroke-width="1.5" opacity="0.7"/>
+        <line x1="240" y1="180" x2="260" y2="100" stroke="#9FE1CB" stroke-width="1" opacity="0.5"/>
+        <line x1="240" y1="180" x2="320" y2="260" stroke="#9FE1CB" stroke-width="1" opacity="0.5"/>
+        <!-- Isochrone rings -->
+        <circle cx="240" cy="180" r="40" fill="none" stroke="#5DCAA5" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+        <circle cx="240" cy="180" r="75" fill="none" stroke="#5DCAA5" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.4"/>
+        <circle cx="240" cy="180" r="110" fill="none" stroke="#5DCAA5" stroke-width="0.6" stroke-dasharray="4 5" opacity="0.25"/>
+        <!-- Nodes -->
+        <circle cx="240" cy="180" r="7" fill="#5DCAA5"/>
+        <circle cx="240" cy="180" r="3" fill="#fff"/>
+        <circle cx="180" cy="50" r="4" fill="#9FE1CB" opacity="0.9"/>
+        <circle cx="340" cy="190" r="4" fill="#9FE1CB" opacity="0.9"/>
+        <circle cx="200" cy="270" r="4" fill="#9FE1CB" opacity="0.9"/>
+        <circle cx="100" cy="180" r="4" fill="#9FE1CB" opacity="0.9"/>
+        <circle cx="260" cy="100" r="3" fill="#9FE1CB" opacity="0.7"/>
+        <circle cx="320" cy="260" r="3" fill="#9FE1CB" opacity="0.7"/>
+        <!-- Label -->
+        <rect x="148" y="310" width="144" height="22" rx="3" fill="rgba(0,0,0,0.3)"/>
+        <text x="220" y="325" text-anchor="middle" fill="#9FE1CB" font-size="10" font-family="monospace" letter-spacing="0.05em">NAIROBI COUNTY</text>
+      </svg>
+      <div class="hero-visual-label">
+        <strong>Road Network Accessibility Analysis</strong>
+        Nairobi County · QGIS + OpenRouteService
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat">
+      <span class="stat-num">5+</span>
+      <span class="stat-label">Years GIS experience</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">3+</span>
+      <span class="stat-label">Countries mapped</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">1</span>
+      <span class="stat-label">Published research paper</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">RCMRD</span>
+      <span class="stat-label">Current employer</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Featured project</div>
+    <h2>End-to-end <strong>QGIS work</strong></h2>
+
+    <div class="project-card">
+      <div class="project-map">
+        <svg viewBox="0 0 1100 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <rect width="1100" height="240" fill="#085041"/>
+          <!-- Grid -->
+          <line x1="0" y1="40" x2="1100" y2="40" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="0" y1="80" x2="1100" y2="80" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="0" y1="120" x2="1100" y2="120" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="0" y1="160" x2="1100" y2="160" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="0" y1="200" x2="1100" y2="200" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="100" y1="0" x2="100" y2="240" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="200" y1="0" x2="200" y2="240" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="300" y1="0" x2="300" y2="240" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="400" y1="0" x2="400" y2="240" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="500" y1="0" x2="500" y2="240" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="600" y1="0" x2="600" y2="240" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="700" y1="0" x2="700" y2="240" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="800" y1="0" x2="800" y2="240" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="900" y1="0" x2="900" y2="240" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <line x1="1000" y1="0" x2="1000" y2="240" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
+          <!-- Polygon fill -->
+          <polygon points="150,30 400,20 700,50 800,120 720,210 450,230 180,200 100,130" fill="#1D9E75" opacity="0.22"/>
+          <polygon points="200,50 380,38 650,65 750,130 680,195 440,210 210,185 150,130" fill="#1D9E75" opacity="0.18"/>
+          <!-- Roads -->
+          <line x1="300" y1="20" x2="550" y2="120" stroke="#9FE1CB" stroke-width="2" opacity="0.8"/>
+          <line x1="550" y1="120" x2="800" y2="130" stroke="#9FE1CB" stroke-width="2" opacity="0.8"/>
+          <line x1="550" y1="120" x2="500" y2="220" stroke="#9FE1CB" stroke-width="2" opacity="0.8"/>
+          <line x1="200" y1="120" x2="550" y2="120" stroke="#9FE1CB" stroke-width="2" opacity="0.8"/>
+          <line x1="550" y1="120" x2="580" y2="40" stroke="#9FE1CB" stroke-width="1.5" opacity="0.6"/>
+          <line x1="550" y1="120" x2="700" y2="200" stroke="#9FE1CB" stroke-width="1.5" opacity="0.6"/>
+          <line x1="550" y1="120" x2="420" y2="60" stroke="#9FE1CB" stroke-width="1" opacity="0.4"/>
+          <line x1="550" y1="120" x2="650" y2="60" stroke="#9FE1CB" stroke-width="1" opacity="0.4"/>
+          <line x1="550" y1="120" x2="350" y2="190" stroke="#9FE1CB" stroke-width="1" opacity="0.4"/>
+          <!-- Isochrones -->
+          <circle cx="550" cy="120" r="55" fill="none" stroke="#5DCAA5" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7"/>
+          <circle cx="550" cy="120" r="100" fill="none" stroke="#5DCAA5" stroke-width="1" stroke-dasharray="5 5" opacity="0.45"/>
+          <circle cx="550" cy="120" r="145" fill="none" stroke="#5DCAA5" stroke-width="0.8" stroke-dasharray="4 6" opacity="0.25"/>
+          <!-- Nodes -->
+          <circle cx="550" cy="120" r="9" fill="#5DCAA5"/>
+          <circle cx="550" cy="120" r="4" fill="#fff"/>
+          <circle cx="300" cy="20" r="5" fill="#9FE1CB" opacity="0.9"/>
+          <circle cx="800" cy="130" r="5" fill="#9FE1CB" opacity="0.9"/>
+          <circle cx="500" cy="220" r="5" fill="#9FE1CB" opacity="0.9"/>
+          <circle cx="200" cy="120" r="5" fill="#9FE1CB" opacity="0.9"/>
+          <circle cx="580" cy="40" r="4" fill="#9FE1CB" opacity="0.75"/>
+          <circle cx="700" cy="200" r="4" fill="#9FE1CB" opacity="0.75"/>
+        </svg>
+        <div class="project-map-caption">
+          <h3>Road Network Accessibility &amp; Habitat Mapping — Nairobi County</h3>
+          <p>QGIS · OpenRouteService · Raster Analysis · Network Analyst · Cartographic Output</p>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div class="project-grid">
+          <div>
+            <p class="project-desc">
+              An end-to-end spatial analysis project combining environmental habitat suitability mapping with road network accessibility modelling across Nairobi County. Satellite imagery was acquired, preprocessed, and classified using raster band composites and spectral indices in QGIS. Road network data was integrated with the OpenRouteService (ORS) Tools plugin to generate isochrone service-area zones and route-distance matrices. Final outputs included a published cartographic report with professionally styled map layouts, full coordinate system documentation, and a written workflow narrative explaining every analytical and design decision.
+            </p>
+            <div class="tag-row">
+              <span class="tag">QGIS</span>
+              <span class="tag">OpenRouteService</span>
+              <span class="tag">Network analysis</span>
+              <span class="tag">Raster composites</span>
+              <span class="tag">NDVI / NDWI</span>
+              <span class="tag">LULC classification</span>
+              <span class="tag">Vector digitizing</span>
+              <span class="tag">Spatial joins</span>
+              <span class="tag">Print composer</span>
+              <span class="tag">UTM Zone 37S</span>
+            </div>
+            <div class="meta-grid">
+              <div class="meta-item">
+                <div class="meta-key">Study area</div>
+                <div class="meta-val">Nairobi County, Kenya</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-key">Deliverable</div>
+                <div class="meta-val">Published map &amp; report</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-key">Primary tool</div>
+                <div class="meta-val">QGIS + ORS Plugin</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-key">Data types</div>
+                <div class="meta-val">Raster + Vector</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4>Project workflow</h4>
+            <div class="workflow">
+              <div class="wf-step">
+                <div class="wf-num">01</div>
+                <div>
+                  <div class="wf-name">Data acquisition &amp; cleaning</div>
+                  <div class="wf-desc">Downloaded satellite imagery and road network datasets. Validated and reprojected all layers to WGS 84 / UTM Zone 37S for full interoperability.</div>
+                </div>
+              </div>
+              <div class="wf-step">
+                <div class="wf-num">02</div>
+                <div>
+                  <div class="wf-name">Raster preprocessing &amp; classification</div>
+                  <div class="wf-desc">Applied band composites and spectral indices (NDVI, NDWI) via QGIS Raster Calculator. Performed supervised LULC classification to identify habitat zones.</div>
+                </div>
+              </div>
+              <div class="wf-step">
+                <div class="wf-num">03</div>
+                <div>
+                  <div class="wf-name">Vector digitizing &amp; spatial joins</div>
+                  <div class="wf-desc">Digitized key features and ran spatial joins linking habitat suitability classes with road network attributes for accessibility modelling.</div>
+                </div>
+              </div>
+              <div class="wf-step">
+                <div class="wf-num">04</div>
+                <div>
+                  <div class="wf-name">Network analysis — OpenRouteService</div>
+                  <div class="wf-desc">Used the ORS Tools plugin to generate isochrone service areas and route-distance matrices, identifying accessibility gaps relative to classified habitat zones.</div>
+                </div>
+              </div>
+              <div class="wf-step">
+                <div class="wf-num">05</div>
+                <div>
+                  <div class="wf-name">Symbology &amp; cartographic layout</div>
+                  <div class="wf-desc">Styled all map layers for professional presentation. Built a full print-composer layout with legend, scale bar, north arrow, and inset map.</div>
+                </div>
+              </div>
+              <div class="wf-step">
+                <div class="wf-num">06</div>
+                <div>
+                  <div class="wf-name">Published report</div>
+                  <div class="wf-desc">Exported final map outputs and compiled a written report documenting the full workflow, troubleshooting decisions, and analytical findings.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="container">
+    <div class="section-label">Expertise</div>
+    <h2>Core <strong>GIS skills</strong></h2>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <div class="skill-cat">Software</div>
+        <div class="skill-name">QGIS</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-cat">Software</div>
+        <div class="skill-name">ArcGIS</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-cat">Analysis</div>
+        <div class="skill-name">Network analysis</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-cat">Analysis</div>
+        <div class="skill-name">Remote sensing</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-cat">Analysis</div>
+        <div class="skill-name">Spatial analysis</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-cat">Output</div>
+        <div class="skill-name">Cartographic layout</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-cat">Data</div>
+        <div class="skill-name">Coordinate systems &amp; projections</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-cat">Data</div>
+        <div class="skill-name">LULC classification</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:87%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-cat">Tools</div>
+        <div class="skill-name">OpenRouteService</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-cat">Teaching</div>
+        <div class="skill-name">GIS training &amp; documentation</div>
+        <div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container">
+    <div class="section-label">Research</div>
+    <h2>Published <strong>work</strong></h2>
+    <div style="margin-top:2.5rem; display:flex; flex-direction:column; gap:1rem;">
+      <div class="pub-card">
+        <div class="pub-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div>
+          <div class="pub-title">Identification and Mapping of Essential Fish Habitat using GIS and Remote Sensing, Lake Victoria</div>
+          <div class="pub-journal">Geoscience and Environmental Protection · October 2021 · Co-Author</div>
+          <span class="pub-tag">Peer reviewed</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem;">
+      <h4 style="font-size:15px;font-weight:500;margin-bottom:1.25rem;">Workshops &amp; training</h4>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:var(--surface);border-radius:10px;">
+          <span style="font-family:var(--mono);font-size:11px;color:var(--green-mid);white-space:nowrap;padding-top:2px;">Jun 2023</span>
+          <div>
+            <div style="font-size:14px;font-weight:500;margin-bottom:2px;">ESSA Project Training — RCMRD</div>
+            <div style="font-size:13px;color:var(--ink-muted);">Earth Observation and Environmental Sensing for climate-smart agro-pastoral ecosystem transformation in East Africa</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:var(--surface);border-radius:10px;">
+          <span style="font-family:var(--mono);font-size:11px;color:var(--green-mid);white-space:nowrap;padding-top:2px;">Mar 2024</span>
+          <div>
+            <div style="font-size:14px;font-weight:500;margin-bottom:2px;">GMES &amp; Africa — RCMRD &amp; Geospatial Research International</div>
+            <div style="font-size:13px;color:var(--ink-muted);">Social Economic Valuation of Wetlands using the COLWED Tool</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:var(--surface);border-radius:10px;">
+          <span style="font-family:var(--mono);font-size:11px;color:var(--green-mid);white-space:nowrap;padding-top:2px;">Aug 2024</span>
+          <div>
+            <div style="font-size:14px;font-weight:500;margin-bottom:2px;">Knowledge Management for Biodiversity</div>
+            <div style="font-size:13px;color:var(--ink-muted);">Intensive training programme on biodiversity data management and geospatial knowledge systems</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-label">Get in touch</div>
+    <h2>Open to <strong>new projects</strong></h2>
+    <div class="contact-grid">
+      <p class="contact-desc">
+        Available for GIS consultancy, AI training data work, remote sensing projects, and spatial analysis contracts. Based in Nairobi — working globally.
+      </p>
+      <ul class="contact-list">
+        <li>
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <a href="mailto:aeteerick@gmail.com">aeteerick@gmail.com</a>
+        </li>
+        <li>
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
+          </div>
+          <a href="tel:+254707982337">+254 707 982 337</a>
+        </li>
+        <li>
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <span style="color:rgba(255,255,255,0.85);font-size:14px;">Nairobi, Kenya</span>
+        </li>
+        <li>
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn profile</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Erick Aete · GIS Specialist · Nairobi, Kenya · Built for GitHub Pages</p>
+</footer>
+
+</body>
+</html>
